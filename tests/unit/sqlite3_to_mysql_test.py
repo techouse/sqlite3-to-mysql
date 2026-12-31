@@ -2725,7 +2725,8 @@ class TestSQLite3toMySQL:
         result = instance._translate_sqlite_view_definition(
             "v_time", "CREATE VIEW v_time AS SELECT strftime('%H:%M:%S', 'now') AS t"
         )
-        assert "DATE_FORMAT(CURRENT_TIMESTAMP(), '%H:%i:%s')" in result
+        # Newer sqlglot releases collapse '%H:%i:%s' into the equivalent MySQL shorthand '%T'.
+        assert any(f"DATE_FORMAT(CURRENT_TIMESTAMP(), '{fmt}')" in result for fmt in ("%H:%i:%s", "%T")), result
 
     def test_translate_sqlite_view_definition_truncates_name(self):
         instance = SQLite3toMySQL.__new__(SQLite3toMySQL)

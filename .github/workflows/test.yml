@@ -38,7 +38,8 @@ jobs:
   test:
     needs: analyze
     name: "Test"
-    runs-on: ubuntu-latest
+    # actions/python-versions has no Python 3.9 build for Ubuntu 26.04 (the current ubuntu-latest)
+    runs-on: ${{ matrix.py == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       max-parallel: 8

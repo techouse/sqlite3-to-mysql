@@ -1269,6 +1269,11 @@ class TestSQLite3toMySQL:
                 assert proc._translate_type_from_sqlite_to_mysql(column) == proc._mysql_text_type
             elif column in {"BOOL", "BOOLEAN"}:
                 assert proc._translate_type_from_sqlite_to_mysql(column) == "TINYINT(1)"
+            elif column == "JSONB":
+                # SQLAlchemy >= 2.1 exports JSONB from its SQLite dialect; MySQL has no JSONB type.
+                assert proc._translate_type_from_sqlite_to_mysql(column) == (
+                    "JSON" if proc._mysql_json_support else proc._mysql_text_type
+                )
             else:
                 assert proc._translate_type_from_sqlite_to_mysql(column) == column
         assert proc._translate_type_from_sqlite_to_mysql("TEXT") == proc._mysql_text_type

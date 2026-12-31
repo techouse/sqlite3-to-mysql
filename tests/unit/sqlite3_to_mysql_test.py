@@ -1269,6 +1269,11 @@ class TestSQLite3toMySQL:
                 assert proc._translate_type_from_sqlite_to_mysql(column) == proc._mysql_text_type
             elif column in {"BOOL", "BOOLEAN"}:
                 assert proc._translate_type_from_sqlite_to_mysql(column) == "TINYINT(1)"
+            elif column == "JSONB":
+                # SQLAlchemy >= 2.1 exports JSONB from its SQLite dialect; MySQL has no JSONB type.
+                assert proc._translate_type_from_sqlite_to_mysql(column) == (
+                    "JSON" if proc._mysql_json_support else proc._mysql_text_type
+                )
             else:
                 assert proc._translate_type_from_sqlite_to_mysql(column) == column
         assert proc._translate_type_from_sqlite_to_mysql("TEXT") == proc._mysql_text_type
@@ -2720,7 +2725,8 @@ class TestSQLite3toMySQL:
         result = instance._translate_sqlite_view_definition(
             "v_time", "CREATE VIEW v_time AS SELECT strftime('%H:%M:%S', 'now') AS t"
         )
-        assert "DATE_FORMAT(CURRENT_TIMESTAMP(), '%H:%i:%s')" in result
+        # Newer sqlglot releases collapse '%H:%i:%s' into the equivalent MySQL shorthand '%T'.
+        assert any(f"DATE_FORMAT(CURRENT_TIMESTAMP(), '{fmt}')" in result for fmt in ("%H:%i:%s", "%T")), result
 
     def test_translate_sqlite_view_definition_truncates_name(self):
         instance = SQLite3toMySQL.__new__(SQLite3toMySQL)

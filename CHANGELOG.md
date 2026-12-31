@@ -1,3 +1,10 @@
+# 2.6.2
+
+* [FEAT] add Python 3.15 and 3.15t support and update the Docker base image to `python:3.15-alpine` (#176)
+* [CI] run Python 3.9 test jobs on `ubuntu-24.04` (#180)
+* [TEST] fix unit test failures with SQLAlchemy 2.1 (`JSONB`, #178) and newer `sqlglot` (`%T`) (#179)
+* [TEST] add MariaDB 12.3 test coverage (#175)
+
 # 2.6.1
 
 * [FEAT] add MySQL 9.7 support

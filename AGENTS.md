@@ -16,13 +16,13 @@
 - Bootstrap a local env:
   `python3 -m venv env && source env/bin/activate && pip install -e . && pip install -r requirements_dev.txt`.
 - Run targeted checks with `pytest -v --cov=src/sqlite3_to_mysql` to exercise both unit and functional suites.
-- Execute the full automation set via `tox`; use `tox -e python3.14` for a single interpreter or `tox -e linters` for
+- Execute the full automation set via `tox`; use `tox -e python3.15` for a single interpreter or `tox -e linters` for
   formatting, linting, typing, and security checks. `tox -e black` and `tox -e isort` will auto-format when needed.
 
 ## Coding Style & Naming Conventions
 
-- Stick to Python 3.9–3.14 compatibility with explicit type hints (the package ships `py.typed`; tox also covers
-  free-threaded Python 3.14t).
+- Stick to Python 3.9–3.15 compatibility with explicit type hints (the package ships `py.typed`; tox also covers
+  free-threaded Python 3.14t and 3.15t).
 - Formatting is enforced by Black (120-character lines, 4-space indents) and isort with the Black profile; Flake8 (
   88-character soft cap) guards stylistic issues, so keep imports sorted and unused code pruned.
 - Follow snake_case for modules/functions, UpperCamelCase for classes, and SCREAMING_SNAKE_CASE for constants. Prefer
